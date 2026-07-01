@@ -1,0 +1,4 @@
+interface:
+  display_name: "RLD Mail Archive"
+  short_description: "Download and archive wind mast RLD email attachments safely."
+  default_prompt: "Use $rld-mail-archive to download and archive wind mast RLD attachments from an email inbox."

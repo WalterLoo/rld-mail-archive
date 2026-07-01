@@ -1,0 +1,16 @@
+# Secrets and local runtime settings
+.env
+.env.*
+*.secret
+secrets.*
+
+# Raw wind measurement data and generated archives
+*.rld
+rld_by_prefix/
+download_manifest.csv
+
+# Local execution artifacts
+__pycache__/
+*.pyc
+*.log
+*.tmp
