@@ -1,0 +1,46 @@
+{
+  "name": "rld-mail-archive",
+  "version": "0.1.0",
+  "title": "RLD Mail Archive",
+  "description": "Download, deduplicate, and archive wind mast RLD email attachments by tower prefix with manifest-based QA while keeping credentials out of shared artifacts.",
+  "entrypoint": "SKILL.md",
+  "format": "markdown-skill",
+  "frontmatter": "yaml",
+  "language": "en",
+  "capabilities": [
+    "imap-email-attachment-download",
+    "rld-file-archiving",
+    "tower-prefix-deduplication",
+    "manifest-generation-guidance",
+    "archive-quality-assurance",
+    "daily-refresh-workflow"
+  ],
+  "agents": {
+    "codex": {
+      "entrypoint": "SKILL.md",
+      "ui_metadata": "agents/openai.yaml"
+    },
+    "openclaw": {
+      "entrypoint": "SKILL.md",
+      "loader_hint": "Scan for SKILL.md YAML frontmatter, then load the Markdown body as the skill instructions."
+    },
+    "hermes": {
+      "entrypoint": "SKILL.md",
+      "loader_hint": "Register the repository root as a Markdown skill package and use skill.json only for discovery metadata."
+    }
+  },
+  "security": {
+    "contains_secrets": false,
+    "secret_policy": "Never commit mailbox credentials, app passwords, project identifiers, tower identifiers from real projects, raw RLD files, or generated manifests.",
+    "credential_inputs": [
+      "RLD_MAIL_USER",
+      "RLD_MAIL_PASS"
+    ]
+  },
+  "files": {
+    "instructions": "SKILL.md",
+    "readme": "README.md",
+    "release_notes": "RELEASE_NOTES.md",
+    "codex_metadata": "agents/openai.yaml"
+  }
+}

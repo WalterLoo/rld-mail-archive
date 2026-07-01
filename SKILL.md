@@ -9,6 +9,13 @@ description: Download, deduplicate, and archive wind mast `.rld` email attachmen
 
 Use this skill to turn incoming wind mast `.rld` email attachments into a clean raw-data archive. Prefer IMAP over POP3, keep mail access read-only, store credentials outside notes and scripts, archive by the first six filename characters, and write a manifest for traceability.
 
+## Agent Entry Points
+
+- Use `SKILL.md` as the canonical runtime instruction file.
+- Use the YAML frontmatter `name` and `description` to decide whether the skill applies.
+- Use `agents/openai.yaml` only for Codex/OpenAI UI metadata; do not require other agents to parse it.
+- If an agent supports generic skill manifests, read `skill.json` for package metadata, then load `SKILL.md`.
+
 ## Safety Rules
 
 - Never write real mailbox passwords, app passwords, authorization codes, customer mailboxes, project names, or site names into notes, scripts, manifests, or chat output.
@@ -37,14 +44,14 @@ Use this standard structure:
 
 ```text
 <PROJECT_DIR>/
-├── download_recent_rld.py
-├── mail_attachment_tool.py
-└── rld_by_prefix/
-    ├── <TOWER_PREFIX_1>/
-    │   ├── <TOWER_PREFIX_1>_YYYY-MM-DD_HH.MM_xxxxxx.rld
-    │   └── ...
-    ├── <TOWER_PREFIX_2>/
-    └── download_manifest.csv
+|-- download_recent_rld.py
+|-- mail_attachment_tool.py
+`-- rld_by_prefix/
+    |-- <TOWER_PREFIX_1>/
+    |   |-- <TOWER_PREFIX_1>_YYYY-MM-DD_HH.MM_xxxxxx.rld
+    |   `-- ...
+    |-- <TOWER_PREFIX_2>/
+    `-- download_manifest.csv
 ```
 
 Archive rules:
